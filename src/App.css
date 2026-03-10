@@ -1,0 +1,26 @@
+/* Ensure the sidebar stays fixed and below the highest modal layers */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 18rem; /* 72 units in Tailwind */
+  z-index: 50;
+  background-color: #020617; /* Slate-950 */
+}
+
+/* Ensure the main content page doesn't go under the fixed Navbar or Sidebar */
+.main-content {
+  margin-left: 18rem;
+  margin-top: 5rem; /* Space for the Navbar */
+  padding: 2.5rem;
+}
+
+/* Custom scrollbar for a cleaner dropdown look */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #f1f5f9;
+  border-radius: 10px;
+}

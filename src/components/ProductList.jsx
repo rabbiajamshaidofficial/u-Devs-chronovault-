@@ -1,21 +1,22 @@
-import React from 'react';
-// TRY THIS PATH FIRST (if it's in the src folder)
-import { products } from '../data/products'; 
 import ProductCard from './ProductCard';
+import { products } from '../data/products';
 
 export default function ProductList() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-6">
-      {/* The optional chaining (?.) and length check prevents the 'blank screen' crash */}
-      {products && products.length > 0 ? (
-        products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))
-      ) : (
-        <div className="col-span-full text-center py-10 text-gray-500">
-          No watches found in the vault.
-        </div>
-      )}
+    <div className="w-full max-w-[1400px] mx-auto">
+      <header className="mb-12">
+        <h1 className="text-5xl font-black text-slate-900 tracking-tighter uppercase">The Vault</h1>
+        <p className="text-slate-400 font-medium mt-2">Discover the finest timepieces in our collection.</p>
+      </header>
+
+      {/* FIXED GRID: auto-fill with a minimum width prevents the shrinking/jumping effect */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        {products.map(product => (
+          <div key={product.id} className="flex justify-center">
+            <ProductCard product={product} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
